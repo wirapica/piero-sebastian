@@ -1,0 +1,257 @@
+/* ==========================================
+   SISTEMA DE TEMAS DINÁMICOS
+   Define variables CSS e ilustraciones vectoriales 
+   de fondo para cada temática.
+   ========================================== */
+
+/* Importar Fuentes de Google Fonts para las distintas temáticas */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Montserrat:wght@300;400;600;700;800&family=Oswald:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&family=Press+Start+2P&family=Carter+One&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Variables por defecto (Tema Premium) */
+  --primary-color: #6c5ce7;
+  --primary-rgb: 108, 92, 231;
+  --secondary-color: #fd79a8;
+  --secondary-rgb: 253, 121, 168;
+  --accent-color: #00cec9;
+  --bg-primary: #0f0c1b;
+  --bg-gradient: linear-gradient(135deg, #150e28 0%, #090514 100%);
+  --bg-card: rgba(25, 18, 48, 0.65);
+  --text-primary: #ffffff;
+  --text-secondary: #b2bec3;
+  --font-title: 'Fredoka', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --border-radius: 20px;
+  --btn-radius: 50px;
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --particle-color: #fd79a8;
+
+  /* Patrón de fondo (Por defecto: confeti/estrellas elegantes) */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%236c5ce7' fill-opacity='0.08'%3E%3Cpath fill-rule='evenodd' d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm1-61c3.16 0 5.72-2.56 5.72-5.72 0-3.16-2.56-5.72-5.72-5.72-3.16 0-5.72 2.56-5.72 5.72 0 3.16 2.56 5.72 5.72 5.72zm52-17c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm-6 38c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm-63 21c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM67 9c3.16 0 5.72-2.56 5.72-5.72 0-3.16-2.56-5.72-5.72-5.72-3.16 0-5.72 2.56-5.72 5.72 0 3.16 2.56 5.72 5.72 5.72z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 1: MARIO BROS
+   ========================================== */
+.theme-mario {
+  --primary-color: #E52521; /* Rojo Mario */
+  --primary-rgb: 229, 37, 33;
+  --secondary-color: #FCD116; /* Amarillo Moneda */
+  --secondary-rgb: 252, 209, 22;
+  --accent-color: #0078F0; /* Azul Overol */
+  --bg-primary: #120101;
+  --bg-gradient: linear-gradient(135deg, #1b0202 0%, #000000 100%);
+  --bg-card: rgba(35, 12, 12, 0.75);
+  --text-primary: #FFFFFF;
+  --text-secondary: #fbd6d5;
+  --font-title: 'Fredoka', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --border-radius: 16px;
+  --btn-radius: 8px; /* Estilo retro blocky */
+  --card-shadow: 0 8px 0px 0px #000000, 0 12px 24px rgba(229, 37, 33, 0.15);
+  --border-color: #FCD116;
+  --particle-color: #FCD116;
+
+  /* Fondo de ladrillos pixelados SVG */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23e52521' fill-opacity='0.04'%3E%3Cpath d='M0 0h30v28H0zm30 30h30v28H30zM0 30h28v2H0zm32 0h28v2H32zM0 0h28v2H0zm32 0h28v2H32z'/%3E%3C/g%3E%3C/svg%3E");
+  
+  /* Imagen decorativa temática (Bloque de pregunta) */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FCD116' rx='8'/%3E%3Crect x='5' y='5' width='90' height='90' fill='none' stroke='%23000' stroke-width='4' rx='4'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23000'/%3E%3Ccircle cx='88' cy='12' r='3' fill='%23000'/%3E%3Ccircle cx='12' cy='88' r='3' fill='%23000'/%3E%3Ccircle cx='88' cy='88' r='3' fill='%23000'/%3E%3Ctext x='50' y='68' font-family='Impact' font-size='65' font-weight='bold' fill='%23FFF' text-anchor='middle' stroke='%23000' stroke-width='3'%3E?%3C/text%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 2: SONIC THE HEDGEHOG
+   ========================================== */
+.theme-sonic {
+  --primary-color: #005EA6; /* Azul Sonic */
+  --primary-rgb: 0, 94, 166;
+  --secondary-color: #FFCC00; /* Dorado Anillo */
+  --secondary-rgb: 255, 204, 0;
+  --accent-color: #00E676; /* Verde Esmeralda */
+  --bg-primary: #020b1e;
+  --bg-gradient: linear-gradient(135deg, #020f2b 0%, #00040e 100%);
+  --bg-card: rgba(8, 24, 58, 0.7);
+  --text-primary: #FFFFFF;
+  --text-secondary: #a9c7eb;
+  --font-title: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --border-radius: 30px; /* Bordes super redondeados y aerodinámicos */
+  --btn-radius: 50px;
+  --card-shadow: 0 10px 30px rgba(0, 94, 166, 0.3);
+  --border-color: rgba(0, 94, 166, 0.4);
+  --particle-color: #FFCC00; /* Anillos dorados */
+
+  /* Líneas de velocidad y estrellas SVG */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23005ea6' fill-opacity='0.08'%3E%3Ccircle cx='50' cy='50' r='5' fill='none' stroke='%23005ea6' stroke-width='1'/%3E%3Cpath d='M0 10h40v1H0zm60 40h40v1H60zM20 70h60v1H20z'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Ilustración temática de Anillo de Sonic */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23FFCC00' stroke-width='8' filter='drop-shadow(0px 0px 8px %23FFCC00)'/%3E%3Ccircle cx='50' cy='50' r='32' fill='none' stroke='%23FFE875' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 3: MINECRAFT
+   ========================================== */
+.theme-minecraft {
+  --primary-color: #5B8731; /* Verde Pasto */
+  --primary-rgb: 91, 135, 49;
+  --secondary-color: #8B5A2B; /* Marrón Tierra */
+  --secondary-rgb: 139, 90, 43;
+  --accent-color: #4a90e2; /* Diamante */
+  --bg-primary: #12160d;
+  --bg-gradient: linear-gradient(135deg, #181d11 0%, #080a06 100%);
+  --bg-card: rgba(28, 35, 22, 0.85);
+  --text-primary: #FFFFFF;
+  --text-secondary: #c5d8b7;
+  --font-title: 'Press Start 2P', monospace; /* Fuente retro pixel */
+  --font-body: 'Montserrat', sans-serif;
+  --border-radius: 0px; /* Completamente cuadrado */
+  --btn-radius: 0px;
+  --card-shadow: 0 0 0 4px #5b8731, 0 12px 0 rgba(0, 0, 0, 0.4);
+  --border-color: #8B5A2B;
+  --particle-color: #5B8731;
+
+  /* Cuadrícula pixelada SVG */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%235b8731' fill-opacity='0.03'%3E%3Crect width='20' height='20' x='0' y='0'/%3E%3Crect width='20' height='20' x='20' y='20'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Creeper pixelado SVG */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%235B8731'/%3E%3Crect x='15' y='25' width='20' height='20' fill='%23000'/%3E%3Crect x='65' y='25' width='20' height='20' fill='%23000'/%3E%3Crect x='35' y='45' width='30' height='25' fill='%23000'/%3E%3Crect x='25' y='55' width='10' height='30' fill='%23000'/%3E%3Crect x='65' y='55' width='10' height='30' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 4: ROBLOX
+   ========================================== */
+.theme-roblox {
+  --primary-color: #D41E22; /* Rojo Roblox */
+  --primary-rgb: 212, 30, 34;
+  --secondary-color: #2D3436; /* Carbón */
+  --secondary-rgb: 45, 52, 54;
+  --accent-color: #00DEC9;
+  --bg-primary: #111111;
+  --bg-gradient: linear-gradient(135deg, #1f0b0c 0%, #050505 100%);
+  --bg-card: rgba(28, 28, 28, 0.75);
+  --text-primary: #FFFFFF;
+  --text-secondary: #e6b8ba;
+  --font-title: 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+  --border-radius: 12px;
+  --btn-radius: 6px;
+  --card-shadow: 0 10px 30px rgba(212, 30, 34, 0.15), inset 0 0 15px rgba(255,255,255,0.05);
+  --border-color: rgba(212, 30, 34, 0.5);
+  --particle-color: #D41E22;
+
+  /* Patrón de cubos inclinados (Roblox Logo shape) */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23d41e22' fill-opacity='0.03'%3E%3Crect x='10' y='10' width='15' height='15' transform='rotate(15 17 17)'/%3E%3Crect x='40' y='35' width='12' height='12' transform='rotate(15 46 41)'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Icono de Cubo Roblox Logo */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' fill='%23D41E22' transform='rotate(15 50 50)' rx='5'/%3E%3Crect x='42' y='42' width='16' height='16' fill='%23FFF' transform='rotate(15 50 50)' rx='2'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 5: SPIDER-MAN
+   ========================================== */
+.theme-spiderman {
+  --primary-color: #E21223; /* Rojo Spidey */
+  --primary-rgb: 226, 18, 35;
+  --secondary-color: #113685; /* Azul Spidey */
+  --secondary-rgb: 17, 54, 133;
+  --accent-color: #ffffff;
+  --bg-primary: #050a18;
+  --bg-gradient: linear-gradient(135deg, #0e0506 0%, #030612 100%);
+  --bg-card: rgba(14, 25, 51, 0.7);
+  --text-primary: #FFFFFF;
+  --text-secondary: #f0adb2;
+  --font-title: 'Oswald', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --border-radius: 20px;
+  --btn-radius: 4px;
+  --card-shadow: 0 8px 30px rgba(226, 18, 35, 0.2);
+  --border-color: rgba(226, 18, 35, 0.4);
+  --particle-color: #E21223;
+
+  /* Red de araña SVG */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg stroke='%23e21223' stroke-width='0.5' fill='none' stroke-opacity='0.08'%3E%3Ccircle cx='60' cy='60' r='10'/%3E%3Ccircle cx='60' cy='60' r='25'/%3E%3Ccircle cx='60' cy='60' r='45'/%3E%3Ccircle cx='60' cy='60' r='58'/%3E%3Cpath d='M0 0l120 120M120 0L0 120M60 0v120M0 60h120'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Araña SVG */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,30 C45,30 43,36 43,45 C43,55 45,65 50,65 C55,65 57,55 57,45 C57,36 55,30 50,30 Z' fill='%23000'/%3E%3Ccircle cx='50' cy='24' r='7' fill='%23000'/%3E%3Cpath d='M47,24 C40,20 30,24 25,32' stroke='%23000' stroke-width='3' fill='none'/%3E%3Cpath d='M53,24 C60,20 70,24 75,32' stroke='%23000' stroke-width='3' fill='none'/%3E%3Cpath d='M45,38 C35,36 22,42 18,52' stroke='%23000' stroke-width='3' fill='none'/%3E%3Cpath d='M55,38 C65,36 78,42 82,52' stroke='%23000' stroke-width='3' fill='none'/%3E%3Cpath d='M45,48 C34,50 20,60 16,74' stroke='%23000' stroke-width='3' fill='none'/%3E%3Cpath d='M55,48 C66,50 80,60 84,74' stroke='%23000' stroke-width='3' fill='none'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 6: HOT WHEELS
+   ========================================== */
+.theme-hotwheels {
+  --primary-color: #FF6F00; /* Naranja Fuego */
+  --primary-rgb: 255, 111, 0;
+  --secondary-color: #0D47A1; /* Azul Eléctrico */
+  --secondary-rgb: 13, 71, 161;
+  --accent-color: #FFEB3B; /* Amarillo Llama */
+  --bg-primary: #040914;
+  --bg-gradient: linear-gradient(135deg, #100803 0%, #02040a 100%);
+  --bg-card: rgba(10, 18, 36, 0.75);
+  --text-primary: #FFFFFF;
+  --text-secondary: #fec599;
+  --font-title: 'Oswald', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --border-radius: 16px;
+  --btn-radius: 30px;
+  --card-shadow: 0 8px 30px rgba(255, 111, 0, 0.25);
+  --border-color: rgba(255, 111, 0, 0.5);
+  --particle-color: #FF6F00;
+
+  /* Patrón de Huellas de llanta / Pista */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%23ff6f00' stroke-width='1' fill='none' stroke-opacity='0.05'%3E%3Cpath d='M0,10 h80 M0,20 h80 M0,50 h80 M0,60 h80' stroke-dasharray='10,10'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Logotipo de Flamas SVG */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10,60 C30,65 50,45 60,35 C55,42 58,55 70,50 C80,45 90,30 110,15 C95,30 92,48 85,55 C78,62 60,65 40,65 C25,65 15,62 10,60 Z' fill='%23FF6F00'/%3E%3Cpath d='M25,60 C40,63 55,48 65,40 C60,45 62,53 72,50 C80,47 88,36 100,25 C90,35 88,48 82,53 C76,58 60,60 45,60 C35,60 28,59 25,60 Z' fill='%23FFEB3B'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   TEMA 7: DINOSAURIOS
+   ========================================== */
+.theme-dinosaurs {
+  --primary-color: #2E7D32; /* Verde Jungla */
+  --primary-rgb: 46, 125, 50;
+  --secondary-color: #A0522D; /* Marrón Arcilla */
+  --secondary-rgb: 160, 82, 45;
+  --accent-color: #81C784; /* Verde Claro */
+  --bg-primary: #0b140c;
+  --bg-gradient: linear-gradient(135deg, #0e1b10 0%, #040804 100%);
+  --bg-card: rgba(18, 30, 20, 0.8);
+  --text-primary: #FFFFFF;
+  --text-secondary: #c2dcc4;
+  --font-title: 'Carter One', cursive; /* Fuente rústica y animada */
+  --font-body: 'Outfit', sans-serif;
+  --border-radius: 25px;
+  --btn-radius: 20px;
+  --card-shadow: 0 8px 32px rgba(46, 125, 50, 0.25);
+  --border-color: rgba(129, 199, 132, 0.3);
+  --particle-color: #81C784; /* Hojas */
+
+  /* Patrón de Hojas tropicales y Huellas de dinosaurio */
+  --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%232e7d32' fill-opacity='0.05'%3E%3Cpath d='M10 20c5 0 8 4 8 8s-4 8-8 8-8-4-8-8 3-8 8-8zm50 30c5 0 8 4 8 8s-4 8-8 8-8-4-8-8 3-8 8-8z'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Huella de T-Rex SVG */
+  --theme-hero-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,75 C45,65 35,65 30,60 C25,55 20,40 25,30 C30,35 38,45 42,40 C46,35 44,15 50,15 C56,15 54,35 58,40 C62,45 70,35 75,30 C80,40 75,55 70,60 C65,65 55,65 50,75 Z' fill='%232E7D32'/%3E%3C/svg%3E");
+}
+
+/* Estilos de Utilidad de Temas */
+body {
+  background: var(--bg-gradient);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background 0.5s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--bg-pattern);
+  z-index: -1;
+  pointer-events: none;
+}

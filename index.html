@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Estás Invitado! - Cumpleaños de Piero Sebastián</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Acompáñanos a celebrar el cumpleaños de Piero Sebastián. Toda la información del evento, mapa interactivo y confirmación de asistencia aquí.">
+  <meta property="og:title" content="Invitación Oficial al Cumpleaños de Piero Sebastián">
+  <meta property="og:description" content="¡No te pierdas este día tan especial! Ven a divertirte con nosotros.">
+  <meta property="og:image" content="assets/img/avatar.png">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" onerror="this.style.display='none'">
+
+  <!-- CDNs: Bootstrap 5, FontAwesome y Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Hojas de Estilo Propias (Primero Temas, luego Estilo Principal) -->
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Lienzo de Canvas para efectos de Confeti / Globos / Temáticos -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- ==========================================
+       1. PANTALLA DE BIENVENIDA (WELCOME OVERLAY)
+       ========================================== -->
+  <div id="welcome-overlay" class="welcome-overlay">
+    <div class="welcome-content">
+      <span class="welcome-badge">Invitación Especial</span>
+      <h1 class="welcome-title">
+        Estás invitado al<br>cumpleaños de
+        <span class="welcome-kid-name kid-name-placeholder">Piero Sebastián</span>
+      </h1>
+      <p class="text-white-50 mb-4 fs-5">Haz clic abajo para abrir la invitación y descubrir la temática sorpresa.</p>
+      <button id="enter-invitation-btn" class="welcome-button">
+        <i class="fas fa-envelope-open-text me-2"></i> Abrir Invitación
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. REPRODUCTOR DE MÚSICA (WIDGET FLOTANTE)
+       ========================================== -->
+  <div id="music-player-widget" class="music-player-widget">
+    <button id="music-toggle-btn" class="music-toggle-btn" aria-label="Reproducir o pausar música">
+      <i id="music-icon" class="fas fa-play"></i>
+    </button>
+    <div class="music-wave">
+      <div class="music-wave-bar"></div>
+      <div class="music-wave-bar"></div>
+      <div class="music-wave-bar"></div>
+      <div class="music-wave-bar"></div>
+    </div>
+    <span class="music-label">Música</span>
+    <audio id="bg-music" loop>
+      <source id="bg-music-source" src="" type="audio/wav">
+      Tu navegador no soporta la reproducción de audio.
+    </audio>
+  </div>
+
+  <!-- ==========================================
+       CONTENIDO PRINCIPAL
+       ========================================== -->
+  <main class="container">
+
+    <!-- ==========================================
+         HERO SECTION: Presentación Principal
+         ========================================== -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-avatar-container">
+          <div class="hero-avatar-bg"></div>
+          <img src="assets/img/avatar.png" alt="Cumpleañero" class="hero-avatar" id="hero-avatar-img">
+          <div class="age-badge">
+            <span id="age-number">6</span>
+            <span style="font-size: 0.55rem; text-transform: uppercase;">Años</span>
+          </div>
+        </div>
+
+        <span class="hero-subtitle">¡Mi Cumpleaños!</span>
+        <h2 class="hero-title text-white kid-name-placeholder">Piero Sebastián</h2>
+        <p class="hero-phrase">Ven a celebrar conmigo un día muy especial, lleno de juegos, sorpresas y mucha diversión.
+        </p>
+      </div>
+
+      <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         COUNTDOWN SECTION: Cuenta Regresiva
+         ========================================== -->
+    <section class="py-5" id="countdown-section">
+      <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+          <div class="glass-card">
+            <h3 class="theme-title mb-2" id="countdown-title">Falta Muy Poco</h3>
+            <p class="theme-subtitle mb-4">Acompaña la cuenta regresiva para el gran día:</p>
+
+            <div class="countdown-container">
+              <div class="countdown-box">
+                <span class="countdown-number" id="days-val">00</span>
+                <span class="countdown-label">Días</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-number" id="hours-val">00</span>
+                <span class="countdown-label">Horas</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-number" id="minutes-val">00</span>
+                <span class="countdown-label">Min.</span>
+              </div>
+              <div class="countdown-box">
+                <span class="countdown-number" id="seconds-val">00</span>
+                <span class="countdown-label">Seg.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         DETAILS SECTION: Cuándo y Dónde
+         ========================================== -->
+    <section class="py-5" id="details-section">
+      <div class="text-center mb-5">
+        <h3 class="theme-title">Detalles del Evento</h3>
+        <p class="theme-subtitle">Guarda la fecha y hora en tu agenda</p>
+      </div>
+
+      <div class="details-grid">
+        <!-- Tarjeta Fecha -->
+        <div class="detail-item-card glass-card">
+          <div class="detail-icon-wrapper">
+            <i class="far fa-calendar-alt"></i>
+          </div>
+          <h4 class="detail-title text-white">¿Cuándo?</h4>
+          <p class="detail-value" id="event-date-text">Sábado, 14 de Julio de 2026</p>
+        </div>
+
+        <!-- Tarjeta Hora -->
+        <div class="detail-item-card glass-card">
+          <div class="detail-icon-wrapper">
+            <i class="far fa-clock"></i>
+          </div>
+          <h4 class="detail-title text-white">¿A qué hora?</h4>
+          <p class="detail-value" id="event-time-text">4:00 PM </p>
+        </div>
+
+        <!-- Tarjeta Lugar -->
+        <div class="detail-item-card glass-card">
+          <div class="detail-icon-wrapper">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h4 class="detail-title text-white">¿Dónde?</h4>
+          <p class="detail-value" id="event-location-name">Salón Magic World</p>
+          <p class="detail-value small" id="event-location-address">Mz E lote 17 - Chiclayo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         RECOMMENDATIONS SECTION: Recomendaciones
+         ========================================== -->
+    <section class="py-5" id="recommendations-section">
+      <div class="text-center mb-5">
+        <h3 class="theme-title">Recomendaciones</h3>
+        <p class="theme-subtitle">Consejos útiles para nuestros súper invitados</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div id="recommendations-container" class="recom-grid">
+            <!-- Cargado dinámicamente desde config.js -->
+            <div class="text-center w-100 py-3 text-white-50">Cargando recomendaciones...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         MAP SECTION: Mapa Interactivo
+         ========================================== -->
+    <section class="py-5" id="map-section">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 text-center">
+          <div class="glass-card">
+            <h3 class="theme-title mb-2">¿Cómo llegar?</h3>
+            <p class="theme-subtitle mb-4">Te facilitamos el mapa interactivo para tu comodidad:</p>
+
+            <div class="map-container">
+              <iframe id="google-map-iframe" src="" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="map-btn-container">
+              <a href="#" id="google-map-btn" target="_blank" class="action-button">
+                <i class="fas fa-location-arrow"></i> Abrir en Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         GALLERY SECTION: Galería de Fotos
+         ========================================== -->
+    <section class="py-5" id="gallery-section">
+      <div class="text-center mb-5">
+        <h3 class="theme-title">Galería de Fotos</h3>
+        <p class="theme-subtitle">Mis momentos favoritos antes del gran día</p>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Renderizado dinámicamente por JS desde config.js -->
+        <div class="text-center w-100 py-4 text-white-50">Cargando galería...</div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LIGHTBOX MODAL (NATIVO PARA LA GALERÍA)
+         ========================================== -->
+    <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true">
+      <div class="lightbox-content">
+        <span id="lightbox-close" class="lightbox-close" aria-label="Cerrar vista">&times;</span>
+        <img id="lightbox-image" class="lightbox-image" src="" alt="Vista ampliada">
+      </div>
+    </div>
+
+    <!-- ==========================================
+         RSVP & WHATSAPP SECTION: Confirmar Asistencia
+         ========================================== -->
+    <section class="py-5" id="rsvp-section">
+      <div class="row justify-content-center text-center">
+        <div class="col-md-8">
+          <div class="glass-card">
+            <h3 class="theme-title mb-2">Confirmación de Asistencia</h3>
+            <p class="theme-subtitle mb-4">¡Por favor confirma tu presencia lo antes posible para organizar la
+              diversión!</p>
+
+            <div class="rsvp-buttons-container">
+              <a href="#" id="confirm-whatsapp-btn" target="_blank" class="whatsapp-button">
+                <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
+              </a>
+            </div>
+
+            <!-- Formulario RSVP Alternativo para Google Forms -->
+            <div id="google-forms-section" class="google-forms-card glass-card">
+              <i class="fab fa-wpforms fs-1 text-white-50 mb-3"></i>
+              <h5 class="text-white mb-2">Formulario de Registro RSVP</h5>
+              <p class="small text-white-50 mb-4">Si prefieres, también puedes confirmar rellenando nuestro formulario
+                oficial de Google Forms.</p>
+              <a href="#" id="google-forms-btn" target="_blank" class="action-button">
+                <i class="fas fa-clipboard-list"></i> Rellenar Formulario
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER SECTION: Mensaje final y créditos
+       ========================================== -->
+  <footer class="footer-section">
+    <div class="container text-center">
+      <div class="footer-decor"></div>
+      <h3 class="footer-phrase">¡Gracias por acompañarme en este día tan especial!</h3>
+      <span class="footer-credits">
+        Invitación digital premium para <strong>Piero Sebastián</strong>.<br>
+        Hecho con <i class="fas fa-heart text-danger"></i>.
+      </span>
+    </div>
+  </footer>
+
+  <!-- Scripts: Cargar configuración global primero, luego la lógica principal -->
+  <script src="config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
